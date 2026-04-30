@@ -1,0 +1,299 @@
+/* 1. Import the Font */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* --- GROUP A: Base Theme Colors (OKLCH) --- */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Chart colors */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar colors */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* --- GROUP B: Your Custom Palette (RGB Numbers) --- */
+  --color-ash-grey: rgb(var(--ash-grey));
+  --color-ash-grey-darker: rgb(var(--ash-grey-darker));
+  --color-cool-grey: rgb(var(--cool-grey));
+  --color-muted-indigo: rgb(var(--muted-indigo));
+  --color-teal: rgb(var(--teal));
+  --color-brand-red: rgb(var(--brand-red));
+  --color-soft-black: rgb(var(--soft-black));
+  --color-golden-yellow: rgb(var(--golden-yellow));
+  --color-bright: rgb(var(--bright));
+  --color-earthly-sand: rgb(var(--earthly-sand));
+  --color-accent-blue: rgb(var(--accent-blue));
+
+  /* New Vibrant Palette */
+  --color-vibrant-indigo: rgb(var(--vibrant-indigo));
+  --color-vibrant-purple: rgb(var(--vibrant-purple));
+  --color-electric-teal: rgb(var(--electric-teal));
+  --color-deep-space: rgb(var(--deep-space));
+
+  /* Radius mapping */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* 2. Register Font in Theme (Optional: creates 'font-open-sans' class) */
+  --font-open-sans: "Open Sans", sans-serif;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* 3. Define the Font Variable */
+  --font-open-sans: "Open Sans", sans-serif;
+
+  /* === BASE THEME COLORS (OKLCH) === */
+  --background: '#ffffff';
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.9417 0.0052 247.88);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* === CUSTOM PALETTE (RGB Numbers) === */
+  --ash-grey: 233 236 239;
+  --ash-grey-darker: 212 214 217;
+  --cool-grey: 160 164 184;
+  --muted-indigo: 55 58 109;
+  --teal: 78 205 196;
+  --brand-red: 230 57 70;
+  --soft-black: 34 34 34;
+  --golden-yellow: 255 180 0;
+  --bright: 255 195 0;
+  --earthly-sand: 244 227 193;
+  --accent-blue: 9 75 204;
+
+  --vibrant-indigo: 99 102 241;
+  --vibrant-purple: 168 85 247;
+  --electric-teal: 45 212 191;
+  --deep-space: 15 23 42;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* 4. Apply globally to the HTML tag */
+html {
+  font-family: var(--font-open-sans);
+}
+
+@layer components {
+
+  /* ---------- Layout & Background ---------- */
+  .gradient-hero-bg {
+    @apply bg-linear-to-b from-background via-background to-muted;
+  }
+
+  .form-card {
+    @apply rounded-2xl border border-border bg-card shadow-lg backdrop-blur;
+  }
+
+  /* ---------- Inputs ---------- */
+  .input-field {
+    @apply w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground transition;
+  }
+
+  .select-field {
+    @apply w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-ring transition;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-6 py-3 font-semibold hover:opacity-90 active:scale-[0.98] transition;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border border-border bg-secondary text-secondary-foreground px-5 py-2.5 font-medium hover:bg-accent hover:text-accent-foreground transition;
+  }
+
+  /* ---------- Pills ---------- */
+  .pill-button {
+    @apply rounded-full border border-border px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground transition;
+  }
+
+  .pill-button-active {
+    @apply bg-primary text-primary-foreground border-primary;
+  }
+}
+
+@layer components {
+  .focus-indigo {
+    @apply focus:ring-2 focus:ring-offset-1 focus:border-transparent;
+    --tw-ring-color: rgb(var(--muted-indigo));
+  }
+}
+
+@layer base {
+  .font-inter {
+    font-family: var(--font-inter), ui-sans-serif, system-ui;
+  }
+}
+
+@layer components {
+
+  /* ================= BUTTON SYSTEM ================= */
+
+  .button-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold border transition-all duration-200 ease-in-out;
+    @apply text-white active:scale-[0.98];
+
+    background-color: rgb(var(--muted-indigo));
+    border-color: rgb(var(--muted-indigo));
+  }
+
+  .button-primary:hover {
+    filter: brightness(0.9);
+  }
+
+  .dark .button-primary {
+    background-color: rgb(var(--teal));
+    border-color: rgb(var(--teal));
+    color: black;
+  }
+
+  .dark .button-primary:hover {
+    filter: brightness(0.95);
+  }
+
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-medium border transition-all duration-200 ease-in-out;
+    @apply bg-transparent text-foreground border-border hover:bg-accent hover:text-accent-foreground;
+  }
+
+
+  .button-simple {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-200 ease-in-out;
+    @apply text-muted-foreground hover:text-foreground hover:bg-accent;
+  }
+
+
+  /* ================= WEBSITE TEXT ================= */
+
+  .website-text {
+    color: rgb(var(--muted-indigo));
+  }
+
+  .dark .website-text {
+    color: rgb(var(--teal));
+  }
+
+}
+
+
+@layer utilities {
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--cool-grey)) transparent;
+  }
+
+  /* For older Webkit browsers (Chrome/Safari) */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--cool-grey));
+    border-radius: 10px;
+  }
+}
